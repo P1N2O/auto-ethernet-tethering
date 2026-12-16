@@ -1,0 +1,6 @@
+id=auto_eth_tether
+name=Auto Ethernet Tethering
+version=v1.1.0
+versionCode=101
+author=P1N2O
+description=Auto-enables Ethernet tethering whenever an Ethernet port connects with link up and tethering is not yet active.
