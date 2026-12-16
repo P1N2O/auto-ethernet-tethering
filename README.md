@@ -31,7 +31,7 @@ Tethering also stops itself when the interface is removed (framework `EthernetCa
 
 ## Install
 
-1. Build the zip ([below](#build)) or prebuilt zip from releases.
+1. [Build](#build) the zip or [download](https://github.com/P1N2O/auto-ethernet-tethering/releases/latest/download/Auto-Ethernet-Tethering.zip) the prebuilt zip from [releases](https://github.com/P1N2O/auto-ethernet-tethering/releases/latest).
 2. Magisk app → **Modules → Install from storage** → pick the zip.
 3. Reboot.
 
@@ -71,12 +71,12 @@ Tunables at the top of `service.sh` (edit the file in `/data/adb/modules/auto_et
 sh pack.sh
 ```
 
-Produces `AutoEthernetTethering-<version>.zip` in the repo root (version from `module.prop`).
+Produces `Auto-Ethernet-Tethering-<version>.zip` in the repo root (version from `module.prop`).
 
 - Rebuilds `tether.dex` only when `tether/Tether.java` changed; otherwise just zips.
 - Requirements: `sh`, `python3`; `java` (JRE is enough) the first time the dex is built.
 - First build downloads `ecj` and `r8` jars into `tether/` (needs network); afterwards builds fully offline. With a real JDK installed, `tether/build.sh` uses `javac` instead of the Eclipse compiler automatically.
-- Bump the version before distributing: `version=v1.2.0`, `versionCode=102` in `module.prop` — the zip name follows.
+- Bump the version before distributing: `version=v1.2.0`, `versionCode=102` in `module.prop` — the zip filename follows.
 
 ## Repository layout
 
