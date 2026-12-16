@@ -1,0 +1,55 @@
+# Packs the module and creates a GitHub release with the zip asset.
+#
+# Triggers:
+#   - push to main/master, released only when `version=` in module.prop changed
+#   - manual run (Actions -> "Pack & Release" -> Run workflow): releases
+#     the current state regardless of version changes
+
+name: Pack & Release
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  pack-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Detect version change
+        id: version
+        run: |
+          VERSION=$(sed -n 's/^version=//p' module.prop | head -1)
+          PREV=$(git show HEAD~1:module.prop 2>/dev/null | sed -n 's/^version=//p' | head -1)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "previous=$PREV" >> "$GITHUB_OUTPUT"
+          # Manual run, first push to the branch (no parent), or version change -> release.
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || \
+             [ -z "$PREV" ] || [ "$PREV" != "$VERSION" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # tether.dex is a build artifact (gitignored), so CI always rebuilds it.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Pack module zip
+        run: sh pack.sh
+
+      - name: Create GitHub Release
+        if: steps.version.outputs.changed == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: AutoEthernetTethering-*.zip
+          tag_name: ${{ steps.version.outputs.version }}
+          name: Auto Ethernet Tethering ${{ steps.version.outputs.version }}
+          fail_on_unmatched_files: true

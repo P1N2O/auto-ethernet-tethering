@@ -78,6 +78,12 @@ Produces `AutoEthernetTethering-<version>.zip` in the repo root (version from `m
 - First build downloads `ecj` and `r8` jars into `tether/` (needs network); afterwards builds fully offline. With a real JDK installed, `tether/build.sh` uses `javac` instead of the Eclipse compiler automatically.
 - Bump the version before distributing: `version=v1.2.0`, `versionCode=102` in `module.prop` — the zip name follows.
 
+## Release (GitHub Actions)
+
+[`.github/workflows/pack-release.yml`](.github/workflows/pack-release.yml) runs the pack and creates a GitHub release on every push to `main`/`master` **where `version=` in `module.prop` changed** — tag = version, asset = the zip. To release without a version change, run it manually: **Actions → Pack & Release → Run workflow**.
+
+CI always rebuilds `tether.dex` (it is gitignored), so the workflow provisions Java 17; the first dex build inside CI downloads the `ecj`/`r8` jars automatically.
+
 ## Repository layout
 
 ```
